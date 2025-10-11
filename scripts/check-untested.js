@@ -74,4 +74,6 @@ if (untestedFiles.length === 0) {
   console.log(`   Cobertura: ${Math.round(((allTsFiles.length - untestedFiles.length) / allTsFiles.length) * 100)}%`);
 }
 
-console.log('\n💡 Para ver la cobertura detallada ejecuta: pnpm run test:coverage');
+console.log('\n💡 Para ver la cobertura detallada ejecuta: pnpm run test:coverage')
+console.log('💡 Para modo watch interactivo: pnpm run test:watch')
+console.log('💡 Para interfaz web: pnpm run test:ui');

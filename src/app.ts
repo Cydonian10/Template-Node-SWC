@@ -1,7 +1,9 @@
-import { suma } from "@/src/suma/suma";
+import { JwtAdapter } from "@/src/jose/jwt-adapter";
 
-console.log("hola mundo");
+// una funcion autoinvocada
+(async () => {
+  const email = "depelos@hotmail.com";
 
-suma(2, 3);
-
-console.log(suma(2, 3));
+  const token = await JwtAdapter.generateToken({ email });
+  console.log("Token:", token);
+})();
