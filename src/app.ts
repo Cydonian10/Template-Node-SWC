@@ -1,9 +1,13 @@
-import { JwtAdapter } from "@/src/jose/jwt-adapter";
-
+import { ServerApp } from "./server";
+import { AppRoutes } from "./routes";
 // una funcion autoinvocada
 (async () => {
-  const email = "depelos@hotmail.com";
+  const server = new ServerApp({
+    port: 3000,
+    publicPath: "public",
+  });
 
-  const token = await JwtAdapter.generateToken({ email });
-  console.log("Token:", token);
+  server.setRoutes(AppRoutes.routes());
+
+  server.start();
 })();

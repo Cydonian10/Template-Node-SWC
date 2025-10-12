@@ -9,6 +9,9 @@
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
     "test:coverage:watch": "vitest --coverage",
+    "test:e2e": "vitest run tests/e2e",
+    "test:e2e:watch": "vitest tests/e2e",
+    "test:unit": "vitest run --exclude='tests/e2e/**'",
     "check:untested": "node scripts/check-untested.js",
     "dev": "nodemon",
     "build": "swc src -d dist --source-maps",
@@ -22,16 +25,20 @@
     "@swc/cli": "^0.7.8",
     "@swc/core": "^1.13.5",
     "@swc/jest": "^0.2.39",
+    "@types/express": "^5.0.3",
     "@types/node": "^24.7.1",
+    "@types/supertest": "^6.0.3",
     "@vitest/coverage-v8": "^3.2.4",
     "@vitest/ui": "^3.2.4",
     "nodemon": "^3.1.10",
+    "supertest": "^7.1.4",
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
   },
   "dependencies": {
+    "express": "^5.1.0",
     "jose": "^6.1.0"
   }
 }
