@@ -1,4 +1,9 @@
 import express, { Router } from "express";
+import {
+  customHandlerError,
+  errorHandler,
+  logsErrors,
+} from "./middlewares/error.middlware";
 
 interface Options {
   port: number;
@@ -25,6 +30,11 @@ export class ServerApp {
 
   public setRoutes(router: Router) {
     this.app.use(router);
+
+    // Agregar middlewares de error al final
+    this.app.use(logsErrors);
+    this.app.use(customHandlerError);
+    this.app.use(errorHandler);
   }
 
   public start() {

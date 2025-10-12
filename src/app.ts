@@ -1,5 +1,6 @@
 import { ServerApp } from "./server";
 import { AppRoutes } from "./routes";
+
 // una funcion autoinvocada
 (async () => {
   const server = new ServerApp({
