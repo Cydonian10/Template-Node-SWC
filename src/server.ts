@@ -4,6 +4,8 @@ import {
   errorHandler,
   logsErrors,
 } from "./middlewares/error.middlware";
+import { requestLogger } from "./middlewares/request-logger.middleware";
+import logger from "./config/logger";
 
 interface Options {
   port: number;
@@ -24,6 +26,8 @@ export class ServerApp {
   }
 
   private configure() {
+    this.app.use(requestLogger);
+
     this.app.use(express.static(this.publicPath));
     this.app.use(express.json());
   }
@@ -39,7 +43,14 @@ export class ServerApp {
 
   public start() {
     this.serverListener = this.app.listen(this.port, () => {
-      console.log(`Server is running on http://localhost:${this.port}`);
+      logger.info(
+        {
+          port: this.port,
+          environment: process.env.NODE_ENV || "development",
+          logger: process.env.LOG_LEVEL || "info",
+        },
+        `🚀 Server started successfully on http://localhost:${this.port}`
+      );
     });
   }
 

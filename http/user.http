@@ -1,21 +1,41 @@
 ### Create User
-POST http://localhost:3000/user
+POST http://localhost:3000/api/user
 Content-Type: application/json
 Accept: application/json
 
 {
   "name": "John Doe",
-  "email": "john.doe@example.com"
+  "email": "john.doe@example.com",
+  "password": "securePassword123",
+  "roles": ["admin"],
+  "dateBirth": "1990-01-01"
 }
 
-### Get User
+### Get Users
 
-GET http://localhost:3000/user/1
+GET http://localhost:3000/api/user
+Content-Type: application/json
+Accept: application/json
+  
+
+### Get User
+GET http://localhost:3000/api/user/1
 Content-Type: application/json
 Accept: application/json
 
 
-### Delete User
-DELETE http://localhost:3000/user/999
+### Update User
+PUT http://localhost:3000/api/user/99
 Content-Type: application/json
-Accept: application/json    
+Accept: application/json
+
+{
+  "name": "John Doe Updated",
+  "roles": ["docente"]
+}
+
+
+### Delete User
+DELETE http://localhost:3000/api/user/1
+Content-Type: application/json
+Accept: application/json

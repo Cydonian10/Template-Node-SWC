@@ -1,5 +1,7 @@
 import { ServerApp } from "./server";
 import { AppRoutes } from "./routes";
+import dotenv from "dotenv";
+dotenv.config();
 
 // una funcion autoinvocada
 (async () => {

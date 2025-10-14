@@ -1,5 +1,6 @@
 import { Response } from "express";
 import { Result } from "@/src/common/entities/result";
+import logger from "../../config/logger";
 
 /**
  * Maneja la respuesta HTTP basada en un Result
@@ -21,14 +22,13 @@ export function handleResult<T>(
 ): Response {
   if (result.isSuccess()) {
     const value = result.getValue();
+    // logger.info({ value }, "Operation successful");
     const status = statusCode ?? 200;
 
-    // Si no hay data, solo enviamos el mensaje
     if (value === undefined || value === null) {
       return res.status(status).json({ message: successMessage });
     }
 
-    // Si hay data, enviamos mensaje y data
     return res.status(status).json({
       message: successMessage,
       data: value,
