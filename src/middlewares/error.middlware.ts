@@ -24,21 +24,11 @@ export const logsErrors = (
 
 export const errorHandler = (
   error: any,
-  req: Request,
+  _req: Request,
   res: Response,
   _next: NextFunction
 ) => {
-  logger.error(
-    {
-      error: error.message,
-      stack: error.stack,
-      method: req.method,
-      url: req.url,
-    },
-    `Unhandled error in ${req.method} ${req.url}`
-  );
-
-  res.status(500).json({ error: "Internal server error", stack: error.stack });
+  res.status(500).json({ message: `Internal server error ${error.message}` });
 };
 
 export const customHandlerError = (

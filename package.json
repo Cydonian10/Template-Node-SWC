@@ -26,6 +26,7 @@
     "@swc/cli": "^0.7.8",
     "@swc/core": "^1.13.5",
     "@swc/jest": "^0.2.39",
+    "@types/bcrypt": "^6.0.0",
     "@types/dotenv": "^8.2.3",
     "@types/express": "^5.0.3",
     "@types/node": "^24.7.1",
@@ -42,6 +43,7 @@
     "vitest": "^3.2.4"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^17.2.3",
     "env-var": "^7.5.0",
     "express": "^5.1.0",

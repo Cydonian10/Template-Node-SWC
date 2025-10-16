@@ -1,13 +1,13 @@
 import { Request, Response } from "express";
-import { UserService } from "./service";
-import { CreateUserSchema } from "./dtos/create-user.dto";
 import { handleResult } from "@/src/utils/http/handleResult";
 import { NumberSchema } from "@/src/common/validations/number-schema";
 import {
   validateParam,
   validateBody,
 } from "@/src/utils/validation/requestValidation";
+import { CreateUserSchema } from "./dtos/create-user.dto";
 import { UpdateUserSchema } from "./dtos/update-user.dto";
+import { UserService } from "./service";
 
 export class UserController {
   constructor(private readonly userService: UserService) {}

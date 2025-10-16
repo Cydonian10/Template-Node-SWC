@@ -44,3 +44,22 @@ export const validateBody = <T>(
   }
   return { success: true, data: parsed.data };
 };
+/**
+ * Validate request query using a Zod schema. If invalid, responds 400 and returns { success: false }.
+ * On success returns { success: true, data }
+ */
+export const validateQuery = <T>(
+  req: Request,
+  res: Response,
+  schema: ZodType<T>
+): Parsed<T> => {
+  const parsed = schema.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({
+      error: "Invalid query parameters",
+      details: parsed.error.issues,
+    });
+    return { success: false };
+  }
+  return { success: true, data: parsed.data };
+};

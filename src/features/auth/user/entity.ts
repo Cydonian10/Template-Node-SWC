@@ -11,16 +11,14 @@ export class User {
     public id: number,
     public name: string,
     public email: string,
-    public password: string,
     public roles: Role[] = [],
     public dateBirth?: Date
   ) {}
 
   public static fromEntity(object: Record<string, any>): User {
-    const { id, name, email, password, roles, dateBirth } = object;
+    const { id, name, email, roles, dateBirth } = object;
 
     // Prefer password_hash if password is not present
-    const userPassword = password ?? "";
 
     // Prefer date_of_birth if dateBirth is not present
     const userDateBirth = dateBirth;
@@ -30,7 +28,34 @@ export class User {
       Number(id),
       String(name),
       String(email),
-      String(userPassword),
+      roles,
+      parsedDateBirth
+    );
+  }
+}
+
+export class UserWithPassword {
+  constructor(
+    public id: number,
+    public name: string,
+    public email: string,
+    public password: string,
+    public roles: Role[] = [],
+    public dateBirth?: Date
+  ) {}
+
+  public static fromEntity(object: Record<string, any>): UserWithPassword {
+    const { id, name, email, password, roles, dateBirth } = object;
+
+    // Prefer date_of_birth if dateBirth is not present
+    const userDateBirth = dateBirth;
+    const parsedDateBirth = userDateBirth ? new Date(userDateBirth) : undefined;
+
+    return new UserWithPassword(
+      Number(id),
+      String(name),
+      String(email),
+      String(password),
       roles,
       parsedDateBirth
     );

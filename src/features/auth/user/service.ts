@@ -8,20 +8,26 @@ import { CustomError } from "@/src/common/entities/custom-error";
 import { User } from "./entity";
 import { CreateUserDTO } from "./dtos/create-user.dto";
 import { UpdateUserDTO } from "./dtos/update-user.dto";
+import { BcryptAdapter } from "@/src/common/adapters/bcrypt/bcrypt-adapter";
 
 export class UserService {
   private client: PoolClient | null = null;
 
   async createUser(dto: CreateUserDTO): Promise<Result<User>> {
     this.client = await client.connect();
+
+    const passwordHash = BcryptAdapter.hash(dto.password);
+
     const { rows } = await this.client.query<PgResult>(
       `
       INSERT INTO "User" (name, email, password_hash, roles, date_of_birth)
       VALUES ($1, $2, $3, $4, $5)
       RETURNING *;
     `,
-      [dto.name, dto.email, dto.password, dto.roles, dto.dateBirth]
+      [dto.name, dto.email, passwordHash, dto.roles, dto.dateBirth]
     );
+
+    logger.info({ rows }, "Inserted user into database");
 
     if (rows.length === 0) {
       return Result.error(
@@ -37,6 +43,7 @@ export class UserService {
     const { rows } = await this.client.query<PgResult>(
       `
       SELECT 
+        id,
         name, 
         email, roles, password_hash as password, date_of_birth as dataBirth FROM "User";
     `
@@ -44,6 +51,25 @@ export class UserService {
 
     const users = rows.map((row) => User.fromEntity(row));
     return Result.success(users);
+  }
+
+  async getUserByEmail(email: string): Promise<Result<User>> {
+    this.client = await client.connect();
+    const { rows } = await this.client.query<PgResult>(
+      `
+      SELECT 
+        id, name, email, roles, password_hash as password, date_of_birth as dateBirth 
+      FROM "User" 
+      WHERE email = $1;
+    `,
+      [email]
+    );
+
+    if (rows.length === 0) {
+      return Result.error(CustomError.notFound("User not found"));
+    }
+
+    return Result.success(User.fromEntity(rows[0]));
   }
 
   async getUserById(id: number): Promise<Result<User>> {
@@ -57,8 +83,6 @@ export class UserService {
     `,
       [id]
     );
-
-    logger.info({ rows }, "Fetched users from database");
 
     if (rows.length === 0) {
       return Result.error(CustomError.notFound("User not found"));
