@@ -11,11 +11,11 @@ export const logsErrors = (
   logger.error(
     {
       error: error.message,
-      stack: error.stack,
-      method: req.method,
-      url: req.url,
-      userAgent: req.get("User-Agent"),
-      ip: req.ip,
+      // stack: error.stack,
+      // method: req.method,
+      // url: req.url,
+      // userAgent: req.get("User-Agent"),
+      // ip: req.ip,
     },
     `Error capturado en ${req.method} ${req.url}`
   );
